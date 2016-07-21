@@ -20,6 +20,8 @@ This controll-byte signals the module to prepare for a new game round. The contr
 * 0: module failed to start a new game
 * 1: module succesfully started a new game
 
+Using the not yet tested [needy-modules](https://github.com/dasBente/m3-modular-puzzle/tree/needy-modules) branch, a module can also declare itself as needy by sending a 2. This means, rather than beeing a solvable module, it will need the player to occasionally solve some task so that it won't trigger a failure and reduce the players lifes. Needy modules don't count towards puzzle completion, thus a puzzle is solved once all non-needy modules are solved. The implementation of normal modules is not impacted by this protocol change.
+
 ### 2 - request state
 With this, the controller signals for the module to send information concerning it's current state. Expected responses for possible states of a module are:
 * 0: nothing happened (module is still active)
